@@ -696,6 +696,10 @@ module.exports = (client, app) => {
     async function sendERLCCommand(
         command
     ) {
+        if (!config.erlc?.serverKey || !config.erlc?.globalKey) {
+            console.warn("[ERLC WEBHOOK] Cannot send punishment commands until ERLC_SERVER_KEY and ERLC_GLOBAL_KEY are configured.");
+            return;
+        }
 
         try {
 

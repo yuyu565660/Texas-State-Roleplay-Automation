@@ -187,10 +187,15 @@ await channel.send({ embeds: [embed] });
 
 function startLowLetterLogger(client) {
     if (intervalStarted) return;
+    if (!process.env.ERLC_SERVER_KEY) {
+        console.warn("Low Letter Logger disabled: add ERLC_SERVER_KEY to the hosting variables.");
+        return;
+    }
     intervalStarted = true;
     console.log("Low Letter Logger Started");
     checkCommands(client);
-    setInterval(() => checkCommands(client), 10000);
+    const timer = setInterval(() => checkCommands(client), 10000);
+    timer.unref?.();
 }
 
 module.exports = startLowLetterLogger;

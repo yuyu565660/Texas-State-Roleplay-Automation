@@ -26,9 +26,9 @@ Set these in the hosting provider's environment settings. Do not commit a real `
 - `CLIENT_ID` — Discord application ID (required by startup; may fall back to `config.json`)
 - `GUILD_ID` — Discord server ID (required by startup; may fall back to `config.json`)
 - `PORT` — optional HTTP listener port; defaults to `3000`
-- `ERLC_SERVER_KEY` — optional ER:LC server API key if the enabled systems need it
-- `ERLC_GLOBAL_KEY` — optional ER:LC global API key if the enabled systems need it
-- `MELONLY_API_KEY` — optional Melonly API key if the enabled systems need it
+- `ERLC_SERVER_KEY` — required for vehicle, wanted, low-letter, emergency-call, livery, and team-ban monitoring
+- `ERLC_GLOBAL_KEY` — additionally required for livery and team-ban command actions
+- `MELONLY_API_KEY` — optional; required for Roblox-to-Discord lookup in the ER:LC security webhook
 
 See `.env.example` for a placeholder template. Environment variables should be configured separately for each bot deployment.
 
@@ -38,7 +38,7 @@ See `.env.example` for a placeholder template. Environment variables should be c
 npm run deploy
 ```
 
-Run this only after configuring the correct bot token and verifying the application/server IDs. The running bot also attempts to deploy its loaded slash commands at startup.
+Run this only after configuring the correct bot token and verifying the application/server IDs. `CLIENT_ID` must identify the same Discord application that issued `TOKEN`; otherwise Discord returns error 20012. Both values can be set in the host environment, overriding `config.json`. The running bot checks the token's application ID before attempting startup deployment.
 
 ## Host setup
 
