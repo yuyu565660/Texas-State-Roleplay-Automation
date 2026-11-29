@@ -10,17 +10,12 @@ const config = require("./config.json");
 // ==========================================================
 
 const TOKEN = process.env.TOKEN || config.token;
-const CLIENT_ID = process.env.CLIENT_ID || config.clientId;
+const CONFIGURED_CLIENT_ID = process.env.CLIENT_ID || config.clientId;
 const GUILD_ID = process.env.GUILD_ID || config.guildId;
 
 if (!TOKEN) {
     console.error("❌ TOKEN is missing.");
     console.error("Add TOKEN=your_bot_token to your .env file.");
-    process.exit(1);
-}
-
-if (!CLIENT_ID) {
-    console.error("❌ clientId is missing from config.json.");
     process.exit(1);
 }
 
@@ -240,7 +235,7 @@ console.log(
 );
 
 console.log(
-    `🤖 Client ID: ${CLIENT_ID}`
+    `🤖 Client ID: ${CONFIGURED_CLIENT_ID || "Resolved from bot token"}`
 );
 
 console.log("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
@@ -266,15 +261,16 @@ const rest = new REST({
 
         console.log("");
 
-        await rest.put(
-            Routes.applicationGuildCommands(
-                CLIENT_ID,
-                GUILD_ID
-            ),
-            {
-                body: commands
-            }
-        );
+        const currentApplication = await rest.get(Routes.oauth2CurrentApplication());
+        const deploymentClientId = currentApplication?.id;
+        if (!deploymentClientId) {
+            throw new Error("Discord did not return an application ID for this bot token.");
+        }
+        if (CONFIGURED_CLIENT_ID && String(CONFIGURED_CLIENT_ID) !== String(deploymentClientId)) {
+            console.warn("⚠️ CLIENT_ID is stale; using the application ID returned by TOKEN: " + deploymentClientId);
+        }
+
+        await rest.put(Routes.applicationGuildCommands(deploymentClientId, GUILD_ID), { body: commands });
 
         console.log("");
         console.log(
