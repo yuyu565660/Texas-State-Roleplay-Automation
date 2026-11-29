@@ -2,15 +2,19 @@ const { EmbedBuilder } = require("discord.js");
 const pollCommand = require("../commands/community/poll");
 
 module.exports = {
+    name: "interactionCreate",
     async execute(interaction) {
         const match = /^mrpoll_vote_(\d+)_(\d+)$/.exec(interaction.customId || "");
         if (!match) return;
         const [, messageId, optionText] = match;
         const optionIndex = Number(optionText);
         const db = pollCommand.readDB();
+        if (!db || typeof db !== "object") {
+            return interaction.reply({ content: "Poll data is temporarily unavailable. Please try again later.", ephemeral: true });
+        }
         const record = db[messageId];
 
-        if (!record || record.guildId !== interaction.guildId) {
+        if (!record || record.guildId !== interaction.guildId || !Array.isArray(record.options) || record.options.length < 2) {
             return interaction.reply({ content: "This poll is no longer available.", ephemeral: true });
         }
         if (record.ended || (record.endsAt && Date.now() >= record.endsAt)) {

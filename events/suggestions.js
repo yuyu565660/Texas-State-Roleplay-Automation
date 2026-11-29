@@ -190,6 +190,10 @@ module.exports = {
             }
 
             const settings = suggestionSettings.guildSettings(interaction.guildId);
+            if (!settings) {
+                await interaction.followUp({ content: "The suggestion was reviewed, but its configured destination could not be loaded.", ephemeral: true }).catch(() => {});
+                return;
+            }
             const destinationId = accepted ? settings.approvedChannel : settings.deniedChannel;
             if (destinationId) {
                 const destination = await interaction.guild.channels.fetch(destinationId).catch(() => null);

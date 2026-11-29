@@ -257,13 +257,28 @@ function loadEvents() {
     for (const file of eventFiles) {
         try {
             const event = require(file);
+            const relativePath = path.relative(__dirname, file);
+            const normalizedPath = relativePath.split(path.sep).join("/");
 
-            if (!event || !event.name || typeof event.execute !== "function") {
-                console.log("Skipped event file: " + path.relative(__dirname, file));
+            // This webhook module mounts its route on the existing Express
+            // server. It must not open a second listener on the bot's port.
+            if (typeof event === "function" && normalizedPath === "events/shiftMonitor.js") {
+                event(client, app);
+                console.log("Mounted ER:LC webhook route: /erlc/webhook");
+                loaded++;
                 continue;
             }
 
-            const relativePath = path.relative(__dirname, file);
+            // Legacy monitor functions are started by events/ready.js.
+            if (typeof event === "function") {
+                console.log("Startup monitor delegated to ready.js: " + relativePath);
+                continue;
+            }
+
+            if (!event || !event.name || typeof event.execute !== "function") {
+                console.log("Skipped event file: " + relativePath);
+                continue;
+            }
 
             if (event.name === "messageCreate") {
                 // High-rank ping enforcement is already handled by highRankPing.js.
@@ -294,6 +309,7 @@ function loadEvents() {
                     "events/applicationReview.js",
                     "events/banAppeal.js",
                     "events/mediaApplication.js",
+                    "events/mrPoll.js",
                     "events/mrPollSuggestion.js",
                     "events/regulations.js",
                     "events/suggestions.js"

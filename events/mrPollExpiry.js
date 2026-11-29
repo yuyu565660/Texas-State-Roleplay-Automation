@@ -2,6 +2,10 @@ const pollCommand = require("../commands/community/poll");
 
 async function scanExpiredPolls(client) {
     const db = pollCommand.readDB();
+    if (!db || typeof db !== "object" || Array.isArray(db)) {
+        console.error("[MR POLL] Expiry scan skipped because the poll database could not be read.");
+        return;
+    }
     let changed = false;
     for (const record of Object.values(db)) {
         if (!record || record.ended || !record.endsAt || Date.now() < record.endsAt) continue;
@@ -15,8 +19,11 @@ async function scanExpiredPolls(client) {
                 changed = true;
                 continue;
             }
-            await pollCommand.closePoll(client, record, message, "Duration elapsed");
-            changed = true;
+            const closed = await pollCommand.closePoll(client, record, message, "Duration elapsed");
+            if (closed) {
+                db[record.messageId || message.id] = record;
+                changed = true;
+            }
         } catch (error) {
             console.error("[MR POLL] Expiry scan failed:", error);
         }

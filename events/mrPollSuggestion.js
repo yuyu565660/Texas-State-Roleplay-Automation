@@ -28,6 +28,7 @@ function saveDB(db) {
 }
 
 module.exports = {
+    name: "interactionCreate",
     async execute(interaction) {
         if (interaction.isButton() && interaction.customId === "mrpoll_suggestion_open") {
             const modal = new ModalBuilder().setCustomId("mrpoll_suggestion_submit").setTitle("Submit a suggestion")
@@ -45,6 +46,9 @@ module.exports = {
         const description = interaction.fields.getTextInputValue("suggestion_description").trim();
         if (!description) return interaction.reply({ content: "Please enter a suggestion.", ephemeral: true });
         const settings = suggestionCommand.guildSettings(interaction.guildId);
+        if (!settings) {
+            return interaction.reply({ content: "Suggestion settings are unavailable. Ask a server manager to check the settings file.", ephemeral: true });
+        }
         const channelId = settings.pendingChannel || FALLBACK_CHANNEL;
         const channel = await interaction.guild.channels.fetch(channelId).catch(() => null);
         if (!channel?.isTextBased() || !channel.messages) return interaction.reply({ content: "I couldn't access the configured suggestions channel. Ask a server manager to check /suggestion settings.", ephemeral: true });
