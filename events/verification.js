@@ -298,7 +298,7 @@ module.exports = {
                 new EmbedBuilder()
 
                     .setColor(
-                        "#43E04E"
+                        "#3498DB"
                     )
 
                     .setTitle(
@@ -356,7 +356,7 @@ Your verification is now linked to your Melonly account.`
                     new EmbedBuilder()
 
                         .setColor(
-                            "#43E04E"
+                            "#3498DB"
                         )
 
                         .setTitle(
