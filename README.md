@@ -29,6 +29,7 @@ Set these in the hosting provider's environment settings. Do not commit a real `
 - `ERLC_SERVER_KEY` — required for vehicle, wanted, low-letter, emergency-call, livery, and team-ban monitoring
 - `ERLC_GLOBAL_KEY` — additionally required for livery and team-ban command actions
 - `MELONLY_API_KEY` — optional; required for Roblox-to-Discord lookup in the ER:LC security webhook
+- `GROQ_API_KEY` — optional; required for the Groq-powered `/response` command
 
 See `.env.example` for a placeholder template. Environment variables should be configured separately for each bot deployment.
 
