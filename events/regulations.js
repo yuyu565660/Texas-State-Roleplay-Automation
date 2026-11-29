@@ -27,10 +27,10 @@ interaction.customId === "discord_regulations"
 
 const embed = new EmbedBuilder()
 
-.setColor("#5865F2")
+.setColor("#3498DB")
 
 .setTitle(
-"Texas State Roleplay | Discord Rules"
+"San Francisco Roleplay | Discord Rules"
 )
 
 .setDescription(
@@ -93,7 +93,7 @@ Do not do any brain rots in the server or in game.
 • Discord Terms of Service
 • Discord Community Guidelines
 • PRC Community Guidelines
-• Texas State Roleplay Rules`
+• San Francisco Roleplay Rules`
 );
 
 
@@ -129,10 +129,10 @@ interaction.customId === "ingame_regulations"
 
 const embed = new EmbedBuilder()
 
-.setColor("#00A86B")
+.setColor("#3498DB")
 
 .setTitle(
-"Texas State Roleplay | In-Game Rules"
+"San Francisco Roleplay | In-Game Rules"
 )
 
 .setDescription(
@@ -178,7 +178,7 @@ Staff instructions must be followed.
 
 ## Roblox & PRC Rules
 
-All players must follow Roblox Terms of Service, PRC Community Guidelines, and Texas State Roleplay rules.`
+All players must follow Roblox Terms of Service, PRC Community Guidelines, and San Francisco Roleplay rules.`
 );
 
 
@@ -217,7 +217,7 @@ const embed = new EmbedBuilder()
 .setColor("#FF0000")
 
 .setTitle(
-"Texas State Roleplay | Restricted & Banned Items"
+"San Francisco Roleplay | Restricted & Banned Items"
 )
 
 .setDescription(

@@ -44,7 +44,7 @@ async function checkCalls(client) {
 
             const embed = new EmbedBuilder()
                 .setTitle("New Emergency Call")
-                .setColor("#43E04E")
+                .setColor("#3498DB")
                 .addFields(
                     { name: "Department", value: String(call.Team || "Unknown"), inline: true },
                     { name: "Caller", value: String(call.Caller || "Unknown"), inline: true },
@@ -53,7 +53,7 @@ async function checkCalls(client) {
                     { name: "Location", value: String(call.PositionDescriptor || "No location provided").slice(0, 1024) },
                     { name: "Coordinates", value: coordinates.slice(0, 1024) }
                 )
-                .setFooter({ text: "Texas State Roleplay Emergency Dispatch" })
+                .setFooter({ text: "San Francisco Roleplay Emergency Dispatch" })
                 .setTimestamp();
 
             await channel.send({ embeds: [embed] });

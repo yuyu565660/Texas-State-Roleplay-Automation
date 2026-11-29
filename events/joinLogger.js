@@ -46,7 +46,7 @@ async function checkJoins(client) {
                 .setTitle(log.Join ? "Join Log" : "Leave Log")
                 .setColor(log.Join ? "Green" : "Red")
                 .setDescription(`${profile ? `[${username}](${profile})` : username} ${action} the server at <t:${Number(log.Timestamp) || Math.floor(Date.now() / 1000)}:T>`)
-                .setFooter({ text: "Texas State Roleplay" })
+                .setFooter({ text: "San Francisco Roleplay" })
                 .setTimestamp();
 
             if (robloxID) {

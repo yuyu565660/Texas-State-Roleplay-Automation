@@ -90,7 +90,7 @@ module.exports = {
 
                     .setTimestamp()
                     .setFooter({
-                        text: "Texas State Roleplay | Message Logs"
+                        text: "San Francisco Roleplay | Message Logs"
                     });
 
             await logChannel.send({

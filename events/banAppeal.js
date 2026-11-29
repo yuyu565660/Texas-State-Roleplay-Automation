@@ -176,7 +176,7 @@ if(
     )
 
     .setColor(
-        "#43E04E"
+        "#3498DB"
     )
 
     .addFields(
@@ -527,7 +527,7 @@ if(
                 new EmbedBuilder()
 
                 .setTitle(
-                    " Texas State Roleplay Ban Appeal"
+                    " San Francisco Roleplay Ban Appeal"
                 )
 
                 .setColor(

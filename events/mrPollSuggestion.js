@@ -51,9 +51,9 @@ module.exports = {
 
         const submittedAt = Math.floor(Date.now() / 1000);
         const submitter = settings.anonymousSubmitter ? "Anonymous" : "<@" + interaction.user.id + ">";
-        const embed = new EmbedBuilder().setColor("#D4AF37").setTitle(title || "New Suggestion")
+        const embed = new EmbedBuilder().setColor("#3498DB").setTitle(title || "New Suggestion")
             .setDescription("**Submitted By**\n" + submitter + "\n\n**Suggestion**\n" + description + "\n\n**Submitted At**\n<t:" + submittedAt + ":F>\n\nThis suggestion is pending review.")
-            .setFooter({ text: "Texas State Roleplay Suggestions" }).setTimestamp();
+            .setFooter({ text: "San Francisco Roleplay Suggestions" }).setTimestamp();
         const message = await channel.send({ embeds: [embed] });
         const buttonComponents = [
             new ButtonBuilder().setCustomId("suggest_up_" + message.id).setLabel("Agree: 0").setStyle(ButtonStyle.Success),
@@ -73,7 +73,7 @@ module.exports = {
         await interaction.reply({ content: "Your suggestion has been submitted.", ephemeral: true });
         const log = await interaction.guild.channels.fetch(LOG_CHANNEL).catch(() => null);
         if (log?.isTextBased()) {
-            await log.send({ embeds: [new EmbedBuilder().setColor("#D4AF37").setTitle("Suggestion Submitted")
+            await log.send({ embeds: [new EmbedBuilder().setColor("#3498DB").setTitle("Suggestion Submitted")
                 .setDescription("**Submitted by:** " + (settings.anonymousSubmitter ? "Anonymous" : interaction.user.toString()) + "\n**Suggestion:** " + description.slice(0, 2500) + "\n**Destination:** " + channel)
                 .setTimestamp()] }).catch(() => {});
         }

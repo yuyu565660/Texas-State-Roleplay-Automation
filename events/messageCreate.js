@@ -127,15 +127,15 @@ const iaQuestions = [
 
     "What timezone are you in?",
 
-    "How long have you been part of Texas State Roleplay?\n*(1+ sentence)*",
+    "How long have you been part of San Francisco Roleplay?\n*(1+ sentence)*",
 
-    "Have you been staff in Texas State Roleplay or another server before? If yes, explain your experience.\n*(2+ sentences)*",
+    "Have you been staff in San Francisco Roleplay or another server before? If yes, explain your experience.\n*(2+ sentences)*",
 
     "Why should we choose you for the Internal Affairs team?\n*(3+ sentences)*",
 
     "What is the purpose of Internal Affairs?\n*(2+ sentences)*",
 
-    "Why is Internal Affairs important for Texas State Roleplay?\n*(3+ sentences)*",
+    "Why is Internal Affairs important for San Francisco Roleplay?\n*(3+ sentences)*",
 
     "What qualities should an Internal Affairs member have, and why?\n*(3+ sentences)*",
 
@@ -815,7 +815,7 @@ module.exports = {
                         new EmbedBuilder()
 
                         .setColor(
-                            "#43E04E"
+                            "#3498DB"
                         )
 
                         .setTitle(
@@ -890,7 +890,7 @@ ${pingText}`
                         new EmbedBuilder()
 
                         .setColor(
-                            "#43E04E"
+                            "#3498DB"
                         )
 
                         .setTitle(
@@ -1257,11 +1257,11 @@ The management team will carefully review your responses and notify you once a d
                 new EmbedBuilder()
 
                 .setColor(
-                    "#43E04E"
+                    "#3498DB"
                 )
 
                 .setTitle(
-                    `Texas State Roleplay | ${
+                    `San Francisco Roleplay | ${
                         isIA
                             ? "Internal Affairs"
                             : "Staff"

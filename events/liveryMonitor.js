@@ -329,7 +329,7 @@ async function checkLiveries(client) {
                         )
                         .setFooter({
                             text:
-                                "Texas State Roleplay"
+                                "San Francisco Roleplay"
                         })
                         .setTimestamp();
 
