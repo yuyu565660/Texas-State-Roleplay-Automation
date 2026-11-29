@@ -251,6 +251,14 @@ function loadEvents() {
     let loaded = 0;
     const messageCreateHandlers = [];
     const interactionCreateHandlers = [];
+    // These modules are helper handlers imported and routed by interactionCreate.js,
+    // not standalone Discord event listeners.
+    const delegatedUtilityHandlers = new Set([
+        "events/applicationButtons.js",
+        "events/applicationReview.js",
+        "events/banAppeal.js",
+        "events/mediaApplication.js"
+    ]);
 
     console.log("\n========================================\nLOADING EVENTS\n========================================");
 
@@ -272,6 +280,11 @@ function loadEvents() {
             // Legacy monitor functions are started by events/ready.js.
             if (typeof event === "function") {
                 console.log("Startup monitor delegated to ready.js: " + relativePath);
+                continue;
+            }
+
+            if (delegatedUtilityHandlers.has(normalizedPath)) {
+                console.log("Delegated interaction utility (routed by interactionCreate.js): " + relativePath);
                 continue;
             }
 
