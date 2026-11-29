@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node start.js",
     "deploy": "node deploy-commands.js",
-    "check": "node scripts/syntax-check.js"
+    "check": "node scripts/syntax-check.js && node scripts/check-branding.js",
+    "brand-check": "node scripts/check-branding.js"
   },
   "keywords": [],
   "author": "",

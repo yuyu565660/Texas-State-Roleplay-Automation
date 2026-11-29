@@ -44,6 +44,10 @@ Run this only after configuring the correct bot token and verifying the applicat
 
 Configure the host to install dependencies with `npm install` and start with `npm start`. Enable automatic restart on process exit and persistent storage if the bot's data/backup files must survive restarts. Run only one instance of this bot against the same data directory; the process lock is a safeguard, not a hosting service.
 
+## Branding validation
+
+Run `npm run brand-check` to scan active text files and paths for outdated project branding. The archived files `database/lowLetterLogs.json` and `database/vehicleLogs.json` are intentionally excluded so historical entries keep their original wording.
+
 ## Two-bot plan
 
 Keep this repository and the original bot repository separate. Do not copy tokens, `.env` files, private keys, or Jarvis features. When integrating the bots later, use a deliberate shared interface (for example, a scoped webhook or authenticated service) instead of having both bots independently handle the same Discord interaction.

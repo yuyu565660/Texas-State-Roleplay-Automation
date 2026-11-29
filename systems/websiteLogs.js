@@ -1,4 +1,4 @@
-const WEBSITE_LOG_URL = process.env.WEBSITE_LOG_URL || "https://texas-state-roleplay-website-manage.vercel.app/api/staff-logs";
+const WEBSITE_LOG_URL = process.env.WEBSITE_LOG_URL || "https://snfnrp.pages.dev/api/staff-logs";
 const WEBSITE_LOG_SECRET = process.env.WEBSITE_LOG_SECRET;
 
 async function sendWebsiteLog(type, payload, discordUser) {
