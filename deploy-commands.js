@@ -10,8 +10,8 @@ const config = require("./config.json");
 // ==========================================================
 
 const TOKEN = process.env.TOKEN || config.token;
-const CLIENT_ID = config.clientId;
-const GUILD_ID = config.guildId;
+const CLIENT_ID = process.env.CLIENT_ID || config.clientId;
+const GUILD_ID = process.env.GUILD_ID || config.guildId;
 
 if (!TOKEN) {
     console.error("❌ TOKEN is missing.");

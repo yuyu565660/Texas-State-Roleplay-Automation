@@ -70,7 +70,12 @@ async function checkCalls(client) {
 }
 
 module.exports = function startCallLogger(client) {
+    if (!process.env.ERLC_SERVER_KEY) {
+        console.warn("Emergency Call Logger disabled: add ERLC_SERVER_KEY to the hosting variables.");
+        return;
+    }
     console.log("Emergency Call Logger Started");
     checkCalls(client);
-    setInterval(() => checkCalls(client), 10000);
+    const timer = setInterval(() => checkCalls(client), 10000);
+    timer.unref?.();
 };
