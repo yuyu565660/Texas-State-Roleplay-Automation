@@ -96,11 +96,15 @@ async function scanGuild(guild) {
             if (await alertMember(member)) alerted++;
         }
 
-        console.log(
-            "[LOA GAME DETECTOR] Scan complete | guild=" + guild.id +
-            " | LOA members checked=" + checked +
-            " | alerts sent=" + alerted
-        );
+        // Empty periodic scans are expected when no LOA members are cached.
+        // Keep console output quiet unless detailed diagnostics are enabled.
+        if (process.env.DEBUG_LOA_GAME_DETECTOR === "true" && checked > 0) {
+            console.log(
+                "[LOA GAME DETECTOR] Scan complete | guild=" + guild.id +
+                " | LOA members checked=" + checked +
+                " | alerts sent=" + alerted
+            );
+        }
     } catch (error) {
         console.error("[LOA GAME DETECTOR] Scan failed:", error);
     }
