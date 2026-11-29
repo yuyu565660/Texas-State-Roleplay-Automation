@@ -43,7 +43,7 @@ const groq = GROQ_API_KEY
 // ==========================================================
 
 const PUNISHMENT_GUIDE = `
-OFFICIAL TEXAS STATE ROLEPLAY PUNISHMENT GUIDE
+OFFICIAL SAN FRANCISCO ROLEPLAY PUNISHMENT GUIDE
 
 RDM:
 First Offense: Warning
