@@ -183,7 +183,7 @@ async function finishApplication(user) {
     if (!data) return;
 
     const embed = new EmbedBuilder()
-        .setColor("#D4AF37")
+        .setColor("#3498DB")
         .setTitle("📸 New Media Team Application")
         .setDescription(`Applicant: <@${user.id}>`);
 
@@ -227,7 +227,7 @@ async function finishApplication(user) {
     data.images.forEach((image, index) => {
         embeds.push(
             new EmbedBuilder()
-                .setColor("#D4AF37")
+                .setColor("#3498DB")
                 .setTitle(`📸 Work Example ${index + 1}`)
                 .setImage(image)
         );

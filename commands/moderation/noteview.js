@@ -61,7 +61,7 @@ module.exports = {
 
         const embed = new EmbedBuilder()
             .setTitle(`Notes for ${user.tag}`)
-            .setColor("#43E04E")
+            .setColor("#3498DB")
             .setDescription(description)
             .setTimestamp();
 

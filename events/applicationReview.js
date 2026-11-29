@@ -230,9 +230,9 @@ new EmbedBuilder()
 .setColor(
 accepted
 ?
-"#43E04E"
+"#3498DB"
 :
-"#43E04E"
+"#3498DB"
 )
 
 .setTitle(
@@ -438,9 +438,9 @@ new EmbedBuilder()
 .setColor(
 accepted
 ?
-"#43E04E"
+"#3498DB"
 :
-"#43E04E"
+"#3498DB"
 )
 
 .setTitle(

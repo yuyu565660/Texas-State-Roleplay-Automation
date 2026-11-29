@@ -448,7 +448,7 @@ module.exports = {
                         const oldDescription = oldEmbed.description || "";
                         const voidedEmbed = EmbedBuilder.from(oldEmbed)
                             .setTitle(oldEmbed.title || "Staff Promotion")
-                            .setColor("#43E04E")
+                            .setColor("#3498DB")
                             .setDescription(`${oldDescription}\n\nVoided By: ${interaction.user} • <t:${Math.floor(Date.now() / 1000)}:F>\n\nVoid Reason:\n\n${voidReason}`)
                             .setTimestamp();
 
@@ -464,7 +464,7 @@ module.exports = {
                         embeds: [
                             new EmbedBuilder()
                                 .setTitle("Staff Promotion Voided")
-                                .setColor("#43E04E")
+                                .setColor("#3498DB")
                                 .setDescription(`Your recent staff promotion has been voided.\n\nVoided By: ${interaction.user} • <t:${Math.floor(Date.now() / 1000)}:F>\n\nReason:\n\n${voidReason}\n\nRole Removed:\n\n${promotionRole.name}`)
                                 .setTimestamp()
                         ]
@@ -734,7 +734,7 @@ module.exports = {
                                 Math.floor(Date.now() / 1000) +
                                 ":F>"
                             )
-                            .setColor("#43E04E");
+                            .setColor("#3498DB");
 
                         await interaction.message.edit({
                             embeds: [updatedEmbed],

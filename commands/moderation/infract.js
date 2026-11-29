@@ -213,7 +213,7 @@ function getDescriptionValue(description, field) {
 function createInfractionViewEmbed(user, infractions) {
     const embed = new EmbedBuilder()
         .setTitle(`Infractions — ${user.tag}`)
-        .setColor("#43E04E")
+        .setColor("#3498DB")
         .setDescription(`All recorded staff infractions for ${user}.\n\n**Total Infractions:** ${infractions.length}`)
         .setTimestamp();
 
@@ -306,7 +306,7 @@ async function issueStaffInfraction({ guild, user, issuerId, punishment, reason,
 
     const embed = new EmbedBuilder()
         .setTitle("Staff Infraction")
-        .setColor("#43E04E")
+        .setColor("#3498DB")
         .setDescription(descriptionLines.join("\n"))
         .setTimestamp();
 
@@ -469,7 +469,7 @@ module.exports = {
                         embeds: [
                             new EmbedBuilder()
                                 .setTitle(`Infractions — ${user.tag}`)
-                                .setColor("#43E04E")
+                                .setColor("#3498DB")
                                 .setDescription(`${user} has no recorded infractions.`)
                                 .setTimestamp()
                         ]

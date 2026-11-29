@@ -152,7 +152,7 @@ module.exports={
    await target.roles.add(role,`Promotion to ${RANKS[selected].name} by ${interaction.user.tag}`);
    const added=[];for(const id of EXTRA_ROLES[roleId]||[]){const r=interaction.guild.roles.cache.get(id);if(r&&r.position<bot.roles.highest.position){await target.roles.add(r).catch(()=>{});added.push(r);}}
    const previous=current===-1?"No current staff rank":RANKS[current].name;
-   const embed=new EmbedBuilder().setTitle("Staff Promotion").setColor("#43E04E").setDescription(`Congratulations ${target}!\n\nYou have been promoted to **${RANKS[selected].name}**.\n\n**Reason:** ${reason}           **Additional Notes:** ${notes}\n\n**Promoted By:** **${interaction.user}**                        **Previous Rank:** ${previous}\n\n**New Rank:** ${RANKS[selected].name}                  **Automatic Roles Added:** ${added.length?added.map(r=>r.toString()).join(" "):"None"}`).setTimestamp();
+   const embed=new EmbedBuilder().setTitle("Staff Promotion").setColor("#3498DB").setDescription(`Congratulations ${target}!\n\nYou have been promoted to **${RANKS[selected].name}**.\n\n**Reason:** ${reason}           **Additional Notes:** ${notes}\n\n**Promoted By:** **${interaction.user}**                        **Previous Rank:** ${previous}\n\n**New Rank:** ${RANKS[selected].name}                  **Automatic Roles Added:** ${added.length?added.map(r=>r.toString()).join(" "):"None"}`).setTimestamp();
    const row=new ActionRowBuilder().addComponents(new ButtonBuilder().setCustomId("promotion_void").setLabel("Void Promotion").setStyle(ButtonStyle.Danger));
    const message=await interaction.channel.send({embeds:[embed],components:[row]});
    attachVoidHandler(message,target.id,roleId,false);

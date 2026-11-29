@@ -48,7 +48,7 @@ module.exports = {
 
                 const embed = new EmbedBuilder()
                     .setTitle(added ? "Blacklist Role Added" : "Blacklist Role Removed")
-                    .setColor(added ? "#E74C3C" : "#43E04E")
+                    .setColor(added ? "#E74C3C" : "#3498DB")
                     .addFields(
                         {
                             name: "User",

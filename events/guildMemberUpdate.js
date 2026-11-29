@@ -26,7 +26,7 @@ const WARNING_ROLE_2 = "1403586702773063724";
 const WARNING_ROLE_3 = "1403586702773063725";
 
 // Infraction embed color
-const INFRACTION_COLOR = "#43E04E";
+const INFRACTION_COLOR = "#3498DB";
 
 // ==========================================================
 // RANDOM INFRACTION ID

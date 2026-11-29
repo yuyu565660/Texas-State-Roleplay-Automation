@@ -140,7 +140,7 @@ async function checkGiveaways() {
 
             const embed =
                 new EmbedBuilder()
-                    .setColor("#D4AF37")
+                    .setColor("#3498DB")
                     .setTitle(
                         "Giveaway Ended!"
                     )
