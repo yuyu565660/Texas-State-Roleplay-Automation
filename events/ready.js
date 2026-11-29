@@ -39,7 +39,6 @@ module.exports = {
         const monitors = [
             ["callLogger.js", "callLogger.js"],
             ["giveawayEnd.js", "giveawayEnd.js"],
-            ["joinLogger.js", "joinLogger.js"],
             ["liveryMonitor.js", "liveryMonitor.js"],
             ["lowLetterLogger.js", "lowLetterLogger.js"],
             ["teamBanChecker.js", "teamBanChecker.js"]
