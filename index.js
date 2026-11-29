@@ -79,8 +79,8 @@ async function logCommandUsage({ client, user, guild, commandName, type, args = 
     }
 }
 
-if (!CLIENT_ID || !GUILD_ID) {
-    console.error("CLIENT/GUILD ID IS MISSING");
+if (!GUILD_ID) {
+    console.error("GUILD_ID IS MISSING");
     process.exit(1);
 }
 
@@ -433,23 +433,27 @@ async function deploySlashCommands() {
 
     if (!commands.length) return false;
 
+    // Use the application ID belonging to the logged-in token as the source of truth.
     const tokenApplicationId = client.application?.id;
-    if (tokenApplicationId && String(tokenApplicationId) !== String(CLIENT_ID)) {
-        console.error(
-            "[COMMAND DEPLOY] Skipped: this TOKEN belongs to application " + tokenApplicationId +
-            ", but CLIENT_ID is set to " + CLIENT_ID + ". Set CLIENT_ID to the application ID that issued TOKEN."
-        );
+    const deploymentClientId = tokenApplicationId || CLIENT_ID;
+
+    if (!deploymentClientId) {
+        console.error("[COMMAND DEPLOY] Could not resolve the application ID from TOKEN or CLIENT_ID.");
         return false;
+    }
+
+    if (tokenApplicationId && CLIENT_ID && String(tokenApplicationId) !== String(CLIENT_ID)) {
+        console.warn("[COMMAND DEPLOY] CLIENT_ID is stale (" + CLIENT_ID + "). Using TOKEN application ID " + tokenApplicationId + ".");
     }
 
     const rest = new REST({ version: "10" }).setToken(TOKEN);
 
     try {
-        await rest.put(Routes.applicationGuildCommands(CLIENT_ID, GUILD_ID), {
+        await rest.put(Routes.applicationGuildCommands(deploymentClientId, GUILD_ID), {
             body: commands
         });
 
-        console.log("Successfully deployed " + commands.length + " slash command(s).");
+        console.log("Successfully deployed " + commands.length + " slash command(s) to application " + deploymentClientId + ".");
         return true;
     } catch (error) {
         if (Number(error.code) === 20012) {
