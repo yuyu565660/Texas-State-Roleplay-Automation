@@ -4,6 +4,7 @@ const fs = require("fs");
 const path = require("path");
 
 const statusFile = path.join(__dirname, "../database/botStatus.json");
+const ERLC_SERVER_KEY = String(process.env.ERLC_SERVER_KEY || config.erlc?.serverKey || config.serverKey || "").trim();
 
 
 module.exports = {
@@ -49,7 +50,7 @@ module.exports = {
                         {
                             headers:{
                                 "server-key":
-                                config.serverKey
+                                ERLC_SERVER_KEY
                             }
                         }
                     );
@@ -80,11 +81,8 @@ module.exports = {
             if(currentType === "discord") {
 
 
-                await client.guilds.cache.first().members.fetch();
-
-
-                status =
-                `${client.guilds.cache.first().memberCount} Discord members`;
+                const guild = client.guilds.cache.first();
+                status = guild ? `${guild.memberCount} Discord members` : "Discord unavailable";
 
 
             }
@@ -120,7 +118,7 @@ module.exports = {
                 ],
 
                 status:
-                "online"
+                "dnd"
 
             });
 
@@ -167,7 +165,8 @@ module.exports = {
         updateStatus();
 
 
-        setInterval(updateStatus, 60000);
+        const statusInterval = setInterval(updateStatus, 60000);
+        if (statusInterval.unref) statusInterval.unref();
 
 
         console.log(
