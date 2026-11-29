@@ -111,9 +111,9 @@ async function scanRecentChannel(channel, targetIds, records, cutoff) {
 }
 
 module.exports = {
-    name: "activity",
+    prefix: "activity",
 
-    async execute(message) {
+    async executePrefix(message, args = [], client) {
         if (!message.guild || !message.member.roles.cache.has(ALLOWED_ROLE_ID)) return;
 
         const sentMessage = await message.channel.send("Loading member activity...");
