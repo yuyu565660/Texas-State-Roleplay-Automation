@@ -8,15 +8,10 @@ const {
 
 const config = require("../config.json");
 
-module.exports = (client) => {
-
-    const app = express();
-
-    app.use(
-        express.raw({
-            type: "application/json"
-        })
-    );
+module.exports = (client, app) => {
+    if (!app || typeof app.post !== "function") {
+        throw new Error("Shift monitor requires the main Express app.");
+    }
 
     // ==========================================================
     // CHANNELS
@@ -767,9 +762,8 @@ module.exports = (client) => {
     // ==========================================================
 
     app.post(
-
         "/erlc/webhook",
-
+        express.raw({ type: "application/json" }),
         async (
             req,
             res
@@ -901,29 +895,6 @@ module.exports = (client) => {
 
     );
 
-    // ==========================================================
-    // START WEBHOOK
-    // ==========================================================
-
-    app.listen(
-
-        3000,
-
-        () => {
-
-            console.log(
-                "ERLC Webhook Started on port 3000"
-            );
-
-            console.log(
-                "Melonly verification lookup:",
-                MELONLY_API_KEY
-                    ? "Enabled"
-                    : "Missing API key"
-            );
-
-        }
-
-    );
-
+    console.log("[ERLC WEBHOOK] Route mounted at /erlc/webhook on the main web server.");
+    console.log("[ERLC WEBHOOK] Melonly verification lookup:", MELONLY_API_KEY ? "Enabled" : "Missing API key");
 };

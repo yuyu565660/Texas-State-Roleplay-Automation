@@ -418,7 +418,16 @@ loadEvents();
 async function deploySlashCommands() {
     const commands = Array.from(client.commands.values()).map((command) => command.data.toJSON());
 
-    if (!commands.length) return;
+    if (!commands.length) return false;
+
+    const tokenApplicationId = client.application?.id;
+    if (tokenApplicationId && String(tokenApplicationId) !== String(CLIENT_ID)) {
+        console.error(
+            "[COMMAND DEPLOY] Skipped: this TOKEN belongs to application " + tokenApplicationId +
+            ", but CLIENT_ID is set to " + CLIENT_ID + ". Set CLIENT_ID to the application ID that issued TOKEN."
+        );
+        return false;
+    }
 
     const rest = new REST({ version: "10" }).setToken(TOKEN);
 
@@ -428,8 +437,16 @@ async function deploySlashCommands() {
         });
 
         console.log("Successfully deployed " + commands.length + " slash command(s).");
+        return true;
     } catch (error) {
-        console.error("Failed to deploy slash commands:", error);
+        if (Number(error.code) === 20012) {
+            console.error(
+                "[COMMAND DEPLOY] Discord rejected application access. Confirm TOKEN and CLIENT_ID belong to the same Discord application and that the application is accessible to this account."
+            );
+        } else {
+            console.error("Failed to deploy slash commands:", error);
+        }
+        return false;
     }
 }
 
