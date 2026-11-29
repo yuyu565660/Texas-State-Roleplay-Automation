@@ -176,14 +176,14 @@ module.exports = {
     once: true,
 
     execute(client) {
-        console.log(
-            "Vehicle Logger Started"
-        );
+        if (!process.env.ERLC_SERVER_KEY) {
+            console.warn("Vehicle Logger disabled: add ERLC_SERVER_KEY to the hosting variables.");
+            return;
+        }
 
+        console.log("Vehicle Logger Started");
         checkVehicles(client);
-
-        setInterval(() => {
-            checkVehicles(client);
-        }, 30000);
+        const timer = setInterval(() => checkVehicles(client), 30000);
+        timer.unref?.();
     }
 };

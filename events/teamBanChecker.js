@@ -357,6 +357,14 @@ async function checkTeamBans() {
 // ==========================================================
 
 function startTeamBanChecker() {
+    const missingKeys = [];
+    if (!getServerKey()) missingKeys.push("ERLC_SERVER_KEY");
+    if (!getGlobalKey()) missingKeys.push("ERLC_GLOBAL_KEY");
+    if (missingKeys.length) {
+        console.warn("Team ban checker disabled until host variables are configured: " + missingKeys.join(", "));
+        return;
+    }
+
     if (intervalStarted) {
         console.log(
             "Team ban checker is already running."
