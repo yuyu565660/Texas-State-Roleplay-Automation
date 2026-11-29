@@ -11,7 +11,7 @@ const ignoredFiles = new Set([
     'scripts/check-branding.js'
 ]);
 const textExtensions = new Set(['.js', '.json', '.md', '.yml', '.yaml', '.html', '.css', '.txt', '.env']);
-const legacyBranding = /\\btexas\\b|texas[\\s_-]*state[\\s_-]*roleplay|texasr/i;
+const legacyBranding = /\btexas\b|texas[\s_-]*state[\s_-]*roleplay|texasr/i;
 const matches = [];
 
 function walk(directory) {
@@ -32,7 +32,7 @@ function walk(directory) {
         if (!textExtensions.has(extension) && !entry.name.startsWith('.env')) continue;
 
         const contents = fs.readFileSync(fullPath, 'utf8');
-        contents.split(/\\r?\\n/).forEach((line, index) => {
+        contents.split(/\r?\n/).forEach((line, index) => {
             if (legacyBranding.test(line)) {
                 matches.push(relative + ':' + (index + 1) + ': ' + line.trim().slice(0, 200));
             }
