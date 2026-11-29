@@ -1,7 +1,7 @@
 {
-  "name": "texas-state-roleplay-automation",
+  "name": "san-francisco-roleplay-automation",
   "version": "1.0.0",
-  "description": "Texas State Roleplay Discord bot",
+  "description": "San Francisco Roleplay Discord bot",
   "main": "index.js",
   "scripts": {
     "start": "node start.js",

@@ -91,7 +91,7 @@ async function checkWanted(client) {
                     )
                     .setFooter({
                         text:
-                            "Texas State Roleplay"
+                            "San Francisco Roleplay"
                     })
                     .setTimestamp();
 

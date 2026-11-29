@@ -35,9 +35,9 @@ async function sendTicketDM(user, title, description) {
         await user.send({
             embeds: [
                 new EmbedBuilder()
-                    .setTitle(`Texas State Roleplay | ${title}`)
+                    .setTitle(`San Francisco Roleplay | ${title}`)
                     .setDescription(description)
-                    .setColor("#43E04E")
+                    .setColor("#3498DB")
                     .setTimestamp()
             ]
         });

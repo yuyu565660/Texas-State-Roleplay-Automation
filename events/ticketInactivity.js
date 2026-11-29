@@ -54,11 +54,11 @@ async function dmTicketCreator(user, ticket) {
 
     const dmEmbed = new EmbedBuilder()
         .setTitle("Ticket Closed")
-        .setColor("#43E04E")
+        .setColor("#3498DB")
         .setDescription(
-            `Your ticket **${ticket.name}** in **Texas State Roleplay** has been closed due to **24 hours of inactivity**.\n\nIf you still need assistance, please create a new ticket.`
+            `Your ticket **${ticket.name}** in **San Francisco Roleplay** has been closed due to **24 hours of inactivity**.\n\nIf you still need assistance, please create a new ticket.`
         )
-        .setFooter({ text: "Texas State Roleplay • Automatic Inactivity Closure" })
+        .setFooter({ text: "San Francisco Roleplay • Automatic Inactivity Closure" })
         .setTimestamp();
 
     try {
@@ -110,7 +110,7 @@ async function closeInactiveTicket(ticket, client) {
 module.exports = {
     name: "clientReady",
     async execute(client) {
-        console.log("Texas State Roleplay Ticket Inactivity Monitor Started");
+        console.log("San Francisco Roleplay Ticket Inactivity Monitor Started");
         console.log("Tickets will automatically close after 24 hours of inactivity.");
 
         const checkTickets = async () => {

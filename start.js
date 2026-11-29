@@ -1,2 +1,2 @@
-console.log("[START] Starting Texas State Roleplay...");
+console.log("[START] Starting San Francisco Roleplay...");
 require("./index.js");

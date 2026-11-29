@@ -39,9 +39,9 @@ module.exports = {
             await owner.send({
                 embeds: [
                     new EmbedBuilder()
-                        .setTitle("Texas State Roleplay | Ticket Closed")
+                        .setTitle("San Francisco Roleplay | Ticket Closed")
                         .setDescription(`Your ticket **${channel.name}** has been closed.\n\nIf you still need assistance, you can open a new ticket.`)
-                        .setColor("#43E04E")
+                        .setColor("#3498DB")
                         .setTimestamp()
                 ]
             });

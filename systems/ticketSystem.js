@@ -77,7 +77,7 @@ async function createTicket(interaction, category, reason) {
         const embed = new EmbedBuilder()
             .setTitle("Support Ticket")
             .setDescription(`Thank you for creating a ticket.\n\nA member of the support team will assist you shortly.\n\n**Category:**\n${data.name}\n\n**Reason:**\n${reason}\n\n━━━━━━━━━━━━━━━━━━\n\nPlease be patient and avoid pinging staff repeatedly.`)
-            .setColor("#43E04E")
+            .setColor("#3498DB")
             .setTimestamp();
 
         const buttons = new ActionRowBuilder().addComponents(
@@ -94,7 +94,7 @@ async function createTicket(interaction, category, reason) {
 }
 
 function ticketPanel() {
-    const intro = new TextDisplayBuilder().setContent("# Texas State Roleplay Support\n\nSelect the category that best matches your request.");
+    const intro = new TextDisplayBuilder().setContent("# San Francisco Roleplay Support\n\nSelect the category that best matches your request.");
     const general = new TextDisplayBuilder().setContent("> **General Support**\n> Questions • Assistance • Technical Issues • General Help");
     const ia = new TextDisplayBuilder().setContent("> **Internal Affairs**\n> Staff Reports • Investigations • Complaints • Misconduct");
     const management = new TextDisplayBuilder().setContent("> **Management**\n> Management Issues • Appeals • Staff Concerns • Escalations • Partnerships • Affiliations • Collaborations • Community Relations");
@@ -149,11 +149,11 @@ function ticketTosEmbed() {
     const rules = [
         "**1. Be Respectful** — Treat all staff and other users with respect and professionalism.", "**2. Use the Correct Category** — Select the category that best matches your request.", "**3. Provide Accurate Information** — All information provided must be truthful and accurate.", "**4. Provide Evidence** — When applicable, include screenshots, recordings, message links, or other relevant evidence.", "**5. Stay on Topic** — Keep the ticket focused on the original reason it was opened.", "**6. No Ticket Spam** — Do not repeatedly create tickets for the same issue.", "**7. No Ticket Abuse** — Do not use the ticket system for trolling, jokes, arguments, or unnecessary requests.", "**8. No False Reports** — False, exaggerated, or intentionally misleading reports are not permitted.", "**9. Follow Staff Instructions** — Cooperate with the staff member handling your ticket.", "**10. No Unnecessary Pings** — Do not repeatedly ping staff for responses.", "**11. Be Patient** — Allow staff reasonable time to review and respond to your ticket.", "**12. Do Not Demand Staff** — You may not demand a specific staff member to handle your ticket.", "**13. Keep Information Relevant** — Avoid sending unrelated messages or excessive content.", "**14. One Issue Per Ticket** — Whenever possible, keep each ticket focused on one primary issue.", "**15. Do Not Share Private Information** — Avoid posting passwords, personal information, or other sensitive information in tickets.", "**16. Respect Confidentiality** — Do not publicly share private ticket discussions or staff responses without authorization.", "**17. No Harassment** — Harassment, threats, insults, or targeted behavior toward staff will not be tolerated.", "**18. No Evading Decisions** — Do not create another ticket simply because you disagree with a previous decision.", "**19. Appeals** — Use the appropriate appeals category when requesting a review of a decision.", "**20. Staff Reports** — Use the Internal Affairs category for staff-related complaints or reports.", "**21. Ticket Ownership** — Staff may transfer your ticket to the appropriate department if the wrong category was selected.", "**22. Ticket Closure** — Staff may close tickets that are resolved, inactive, invalid, or in violation of the TOS.", "**23. Reopening Tickets** — Do not repeatedly reopen closed tickets without a valid reason.", "**24. No Manipulation** — Do not attempt to manipulate, pressure, or deceive staff into changing a decision.", "**25. Cooperation** — Answer staff questions clearly and provide any additional information requested.", "**26. No Solicitation** — Do not use support tickets for advertising or unauthorized promotions.", "**27. No Off-Topic Conversations** — Tickets are not intended for general chatting.", "**28. Respect Decisions** — Staff decisions must be respected unless you are using the appropriate appeal process.", "**29. Proper Use** — The ticket system is provided for legitimate support, reports, concerns, and official requests.", "**30. Consequences** — Failure to follow the Ticket TOS may result in a **warning, ticket closure, loss of ticket privileges, or further disciplinary action** depending on the severity of the violation."
     ];
-    return new EmbedBuilder().setTitle("Ticket TOS").setDescription(rules.join("\n")).setColor("#43E04E").setFooter({ text: "Texas State Roleplay • Ticket TOS" });
+    return new EmbedBuilder().setTitle("Ticket TOS").setDescription(rules.join("\n")).setColor("#3498DB").setFooter({ text: "San Francisco Roleplay • Ticket TOS" });
 }
 
 function claimTicketPanel() {
-    const embed = new EmbedBuilder().setTitle("Server Marketplace").setDescription(`Welcome to the Server Marketplace! Here you can find our exclusive server products, advertisements, premium perks, and other available offerings.\n\nEvery purchase helps support the community and contributes toward future development, liveries, giveaways, and other server improvements.\n\nPlease note that **all sales are final**. We reserve the right to refuse or decline any purchase or service at our discretion.\n\n**Accepted Payment Methods:** Robux.\n\nFor any questions regarding purchases or payment, please open a ticket.`).setColor("#43E04E").setTimestamp();
+    const embed = new EmbedBuilder().setTitle("Server Marketplace").setDescription(`Welcome to the Server Marketplace! Here you can find our exclusive server products, advertisements, premium perks, and other available offerings.\n\nEvery purchase helps support the community and contributes toward future development, liveries, giveaways, and other server improvements.\n\nPlease note that **all sales are final**. We reserve the right to refuse or decline any purchase or service at our discretion.\n\n**Accepted Payment Methods:** Robux.\n\nFor any questions regarding purchases or payment, please open a ticket.`).setColor("#3498DB").setTimestamp();
     const button = new ActionRowBuilder().addComponents(new ButtonBuilder().setCustomId("marketplace_ticket").setLabel("Open Marketplace Ticket").setStyle(ButtonStyle.Success));
     return { embeds: [embed], components: [button] };
 }
@@ -255,7 +255,7 @@ async function createTranscript(channel, closedBy, reason, closedByUser = null) 
                     new EmbedBuilder()
                         .setTitle(i === 0 ? "Ticket Transcript" : `Ticket Transcript — Part ${i + 1}`)
                         .setDescription(description)
-                        .setColor("#43E04E")
+                        .setColor("#3498DB")
                         .setTimestamp()
                 ]
             });

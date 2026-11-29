@@ -17,7 +17,7 @@ module.exports = {
 
 
         let currentType = "custom";
-        let customStatus = "Texas State Roleplay";
+        let customStatus = "San Francisco Roleplay";
 
         try {
             if (fs.existsSync(statusFile)) {
