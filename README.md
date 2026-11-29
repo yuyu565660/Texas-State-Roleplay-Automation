@@ -23,7 +23,7 @@ The package start script runs `node start.js`, which loads `index.js`. The bot n
 Set these in the hosting provider's environment settings. Do not commit a real `.env` file or any tokens/keys.
 
 - `TOKEN` — Discord bot token (required)
-- `CLIENT_ID` — Discord application ID (required by startup; may fall back to `config.json`)
+- `CLIENT_ID` — optional override; startup resolves the application ID from the logged-in `TOKEN` automatically
 - `GUILD_ID` — Discord server ID (required by startup; may fall back to `config.json`)
 - `PORT` — optional HTTP listener port; defaults to `3000`
 - `ERLC_SERVER_KEY` — required for vehicle, wanted, low-letter, emergency-call, livery, and team-ban monitoring
@@ -39,7 +39,7 @@ See `.env.example` for a placeholder template. Environment variables should be c
 npm run deploy
 ```
 
-Run this only after configuring the correct bot token and verifying the application/server IDs. `CLIENT_ID` must identify the same Discord application that issued `TOKEN`; otherwise Discord returns error 20012. Both values can be set in the host environment, overriding `config.json`. The running bot checks the token's application ID before attempting startup deployment.
+Run this only after configuring the correct bot token and verifying the application/server IDs. The running bot resolves its application ID from the logged-in `TOKEN`, so a stale `CLIENT_ID` setting cannot block startup deployment.
 
 ## Host setup
 
