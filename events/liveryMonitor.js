@@ -349,6 +349,14 @@ async function checkLiveries(client) {
 }
 
 function startLiveryMonitor(client) {
+    const missingKeys = [];
+    if (!ERLC_SERVER_KEY) missingKeys.push("ERLC_SERVER_KEY");
+    if (!ERLC_GLOBAL_KEY) missingKeys.push("ERLC_GLOBAL_KEY");
+    if (missingKeys.length) {
+        console.warn("Livery Monitor disabled until host variables are configured: " + missingKeys.join(", "));
+        return;
+    }
+
     if (intervalStarted) {
         console.log(
             "Livery Monitor is already running."

@@ -117,14 +117,14 @@ module.exports = {
     once: true,
 
     execute(client) {
-        console.log(
-            "Wanted Monitor Started"
-        );
+        if (!process.env.ERLC_SERVER_KEY) {
+            console.warn("Wanted Monitor disabled: add ERLC_SERVER_KEY to the hosting variables.");
+            return;
+        }
 
+        console.log("Wanted Monitor Started");
         checkWanted(client);
-
-        setInterval(() => {
-            checkWanted(client);
-        }, 30000);
+        const timer = setInterval(() => checkWanted(client), 30000);
+        timer.unref?.();
     }
 };
