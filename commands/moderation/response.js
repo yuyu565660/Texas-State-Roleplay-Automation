@@ -297,7 +297,7 @@ async function askJarvis(
                     role: "system",
 
                     content: `
-You are JARVIS for Texas State Roleplay.
+You are JARVIS for San Francisco Roleplay.
 
 ==========================================================
 PERSONALITY

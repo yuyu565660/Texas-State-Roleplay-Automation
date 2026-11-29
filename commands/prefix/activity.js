@@ -53,7 +53,7 @@ function buildEmbed(members, records, page, totalPages) {
     }).join("\n\n");
 
     return new EmbedBuilder()
-        .setTitle("Texas State Roleplay | Member Activity")
+        .setTitle("San Francisco Roleplay | Member Activity")
         .setDescription(description || "No members with the required role were found.")
         .setFooter({ text: `Page ${page + 1} of ${totalPages} • ${members.length} members` })
         .setTimestamp();

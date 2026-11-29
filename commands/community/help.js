@@ -2,8 +2,8 @@ const { SlashCommandBuilder, EmbedBuilder } = require("discord.js");
 module.exports = {
  data: new SlashCommandBuilder().setName("help").setDescription("Show the bot's community commands"),
  async execute(interaction) {
-  const embed=new EmbedBuilder().setColor("#D4AF37").setTitle("Texas State Roleplay Bot — Help")
-   .setDescription("Community commands available alongside the existing Texas State Roleplay systems.")
+  const embed=new EmbedBuilder().setColor("#3498DB").setTitle("San Francisco Roleplay Bot — Help")
+   .setDescription("Community commands available alongside the existing San Francisco Roleplay systems.")
    .addFields(
     {name:"Polls",value:"/poll normal — yes/no poll\n/poll strawpoll — multiple-choice poll\n/poll thread — poll with discussion thread\n/poll list — list active polls\n/poll end — end a poll",inline:false},
     {name:"Suggestions",value:"/suggest — submit a suggestion\n/suggestion — configure suggestion channels and options",inline:false},

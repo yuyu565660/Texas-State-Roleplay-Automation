@@ -347,7 +347,7 @@ async function execute(interaction) {
         "Failure to respond by the deadline will result in an automatic infraction.",
         `**Deadline:** ${deadline}`,
         `**Activity Check ID:** ${checkId}`,
-        "Thank you for your cooperation and continued dedication to **Texas State Roleplay**."
+        "Thank you for your cooperation and continued dedication to **San Francisco Roleplay**."
     ].join("\n");
     const message = await channel.send({ content, components: [activityButton(checkId, false)], allowedMentions: { parse: [], roles: [role.id] } });
     const checks = loadChecks();

@@ -199,7 +199,7 @@ if(logChannel){
     )
 
     .setColor(
-        "#43E04E"
+        "#3498DB"
     )
 
     .setDescription(
@@ -230,7 +230,7 @@ ${interaction.channel}
     .setFooter({
 
         text:
-        "Texas State Roleplay Logs"
+        "San Francisco Roleplay Logs"
 
     })
 

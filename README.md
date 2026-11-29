@@ -1,6 +1,6 @@
-# Texas State Roleplay Automation
+# San Francisco Roleplay Automation
 
-This is a separate Discord bot repository. It does not replace or delete files from the original Texas State Roleplay bot.
+This is a separate Discord bot repository. It does not replace or delete files from the original San Francisco Roleplay bot.
 
 ## Requirements
 
