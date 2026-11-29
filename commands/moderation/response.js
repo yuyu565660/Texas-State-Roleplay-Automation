@@ -28,9 +28,9 @@ const cooldowns = new Map();
 // GROQ
 // ==========================================================
 
-const GROQ_API_KEY = config.groq?.apiKey;
+const GROQ_API_KEY = process.env.GROQ_API_KEY || config.groq?.apiKey;
 
-const MODEL = "llama-3.1-8b-instant";
+const MODEL = "openai/gpt-oss-20b";
 
 const groq = GROQ_API_KEY
     ? new Groq({
