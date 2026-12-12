@@ -55,6 +55,17 @@ module.exports = {
             // Make sure the triggering role is still present before acting.
             if (!freshMember.roles.cache.has(TRIGGERS[trigger])) return;
 
+            // A member who still has the active suspension role has already
+            // received this strike-2 suspension. Skip the whole event so it
+            // cannot create a duplicate infraction either.
+            if (
+                trigger === "suspension" &&
+                freshMember.roles.cache.has("1403586702773063729")
+            ) {
+                console.log("[AUTOMATIC INFRACTION] Skipped repeat strike-2 suspension for " + freshMember.user.tag + ".");
+                return;
+            }
+
             // If the TM trigger was added, it must still be paired with the TM role.
             if (
                 trigger === "tmSuspension" &&
