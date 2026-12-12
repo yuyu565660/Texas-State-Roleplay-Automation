@@ -36,6 +36,12 @@ function getAutomaticInfraction(member) {
     if (!member) return null;
     const has = id => member.roles.cache.has(id);
 
+    // Do not re-apply strike-2 suspension while the suspension role is active.
+    if (has(AUTOMATIC_INFRACTION.suspensionTriggerRole) &&
+        has(AUTOMATIC_INFRACTION.suspensionRole)) {
+        return null;
+    }
+
     if (has(AUTOMATIC_INFRACTION.twoStrikesTerminationRole)) {
         return {
             type: "termination",
